@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="曹家小院">
+<meta name="theme-color" content="#FFF8F0">
+<meta name="description" content="记录宝宝成长的每一刻">
+<title>曹家小院</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏠</text></svg>">
+<style>
+/* ============================================================
+   曹家小院 — 暖色调主题 CSS
+   ============================================================ */
+:root {
+  --cream:       #FFF8F0;
+  --light-orange:#FFF0E0;
+  --coffee:      #D4A574;
+  --deep-coffee: #8B6914;
+  --warm-pink:   #E8B4B8;
+  --warm-green:  #A8C5A0;
+  --warm-brown:  #4A3728;
+  --text-light:  #8B7355;
+  --border:      #E8D5C4;
+  --bg:          #FFF8F0;
+  --card-bg:     #FFFFFF;
+  --text:        #4A3728;
+  --shadow:      0 2px 12px rgba(139,105,20,.08);
+  --shadow-lg:   0 8px 32px rgba(139,105,20,.12);
+  --radius:      12px;
+  --radius-sm:   8px;
+  --font:        -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --transition:  .2s ease;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ============ PASSWORD WALL ============ */
+#passwordWall{
+  position:fixed;inset:0;
+  background:linear-gradient(160deg, #FFF8F0 0%, #FFF0E0 40%, #F5E6D3 100%);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity .4s,visibility .4s;
+}
+#passwordWall.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.pw-card{
+  background:#fff;border-radius:20px;
+  padding:40px 28px;width:92%;max-width:380px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(139,105,20,.12);
+  border:1px solid var(--border);
+}
+.pw-icon{font-size:3rem;margin-bottom:8px}
+.pw-title{font-size:1.4rem;font-weight:700;color:var(--deep-coffee);margin-bottom:4px}
+.pw-sub{font-size:.8rem;color:var(--text-light);margin-bottom:24px}
+.pw-input{
+  width:100%;padding:12px 16px;border:2px solid var(--border);
+  border-radius:var(--radius);font-size:1rem;text-align:center;
+  font-family:var(--font);background:var(--cream);
+  transition:border-color var(--transition);
+  letter-spacing:4px;
+}
+.pw-input:focus{outline:none;border-color:var(--coffee);background:#fff}
+.pw-btn{
+  width:100%;margin-top:12px;padding:12px;
+  background:linear-gradient(135deg,#D4A574,#C4956A);
+  color:#fff;border:none;border-radius:var(--radius);
+  font-size:1rem;font-weight:600;cursor:pointer;
+  font-family:var(--font);transition:all var(--transition);
+}
+.pw-btn:active{transform:scale(.97);opacity:.9}
+.pw-error{color:#c0392b;font-size:.8rem;margin-top:8px;min-height:20px}
+
+/* ============ HEADER ============ */
+.header{
+  background:linear-gradient(135deg,#4A3728 0%,#6B5640 100%);
+  color:#fff;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 12px rgba(74,55,40,.2);
+  position:sticky;top:0;z-index:100;gap:8px;
+}
+.header h1{font-size:1.05rem;font-weight:600;white-space:nowrap}
+.header .role-badge{
+  font-size:.65rem;background:rgba(255,255,255,.18);
+  padding:3px 10px;border-radius:20px;white-space:nowrap;
+}
+.header .btn-logout{
+  background:none;border:1px solid rgba(255,255,255,.3);color:#fff;
+  padding:5px 10px;border-radius:6px;font-size:.7rem;cursor:pointer;
+  font-family:var(--font);
+}
+
+/* ============ TAB NAV ============ */
+.tab-nav{
+  display:flex;overflow-x:auto;gap:2px;
+  background:#fff;border-bottom:1px solid var(--border);
+  position:sticky;top:48px;z-index:99;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-nav button{
+  flex-shrink:0;padding:10px 13px;border:none;background:transparent;
+  font-size:.78rem;color:var(--text-light);cursor:pointer;
+  font-family:var(--font);border-bottom:2px solid transparent;
+  transition:all var(--transition);white-space:nowrap;
+}
+.tab-nav button.active{color:var(--deep-coffee);border-bottom-color:var(--coffee);font-weight:600}
+
+/* ============ MAIN CONTENT ============ */
+.container{max-width:1024px;margin:0 auto;padding:12px 14px 100px}
+
+.view{display:none}
+.view.active{display:block}
+
+/* ============ CARDS ============ */
+.card{
+  background:var(--card-bg);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;
+  border:1px solid var(--border);margin-bottom:14px;
+}
+.card-title{
+  font-size:.9rem;font-weight:600;margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;color:var(--deep-coffee);
+}
+
+/* ============ STATS ROW ============ */
+.stats-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{
+  flex:1;min-width:70px;background:#fff;border-radius:var(--radius);
+  padding:10px 12px;text-align:center;box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.stat .num{font-size:1.3rem;font-weight:700;color:var(--deep-coffee)}
+.stat .lbl{font-size:.68rem;color:var(--text-light);margin-top:2px}
+
+/* ============ TIMELINE ============ */
+.timeline{margin-top:8px}
+.tl-year{
+  font-size:.95rem;font-weight:700;color:var(--deep-coffee);
+  padding:8px 0 4px;position:sticky;top:94px;background:var(--bg);z-index:10;
+}
+.tl-month{
+  font-size:.78rem;font-weight:600;color:var(--text-light);
+  padding:4px 0;margin-left:4px;
+}
+.tl-item{
+  position:relative;padding:12px 14px 12px 28px;
+  margin-left:12px;border-left:2px solid var(--coffee);
+  cursor:pointer;transition:background var(--transition);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+.tl-item:hover{background:var(--light-orange)}
+.tl-item::before{
+  content:'';position:absolute;left:-5px;top:18px;
+  width:8px;height:8px;border-radius:50%;background:var(--coffee);
+}
+.tl-item .tl-icon{position:absolute;left:-16px;top:14px;font-size:.8rem}
+.tl-item .tl-title{font-weight:600;font-size:.85rem;color:var(--text)}
+.tl-item .tl-date{font-size:.7rem;color:var(--text-light);margin-top:2px}
+.tl-item .tl-desc{font-size:.75rem;color:var(--text-light);margin-top:4px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tl-item .tl-photos{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.tl-item .tl-thumb{
+  width:56px;height:56px;border-radius:6px;object-fit:cover;
+  border:1px solid var(--border);background:#f0ebe4;
+}
+.tl-item .tl-tags{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap}
+.tl-tag{
+  font-size:.6rem;padding:2px 7px;border-radius:10px;
+  background:var(--light-orange);color:var(--deep-coffee);
+}
+
+/* TL expanded detail */
+.tl-detail{
+  display:none;background:var(--light-orange);
+  border-radius:var(--radius-sm);padding:12px;margin-top:8px;
+  font-size:.8rem;line-height:1.7;white-space:pre-wrap;
+}
+.tl-detail.show{display:block}
+.tl-detail img{max-width:100%;border-radius:8px;margin:4px 0}
+
+/* ============ QUICK NOTE FAB ============ */
+.fab{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#D4A574,#B8845A);
+  color:#fff;border:none;font-size:1.6rem;cursor:pointer;
+  box-shadow:0 4px 20px rgba(180,130,80,.4);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+  -webkit-tap-highlight-color:transparent;
+}
+.fab:active{transform:scale(.9)}
+
+/* ============ FORMS ============ */
+textarea,.input{
+  width:100%;padding:10px 12px;border:1px solid var(--border);
+  border-radius:var(--radius-sm);font-size:.85rem;font-family:var(--font);
+  background:var(--cream);resize:vertical;line-height:1.6;
+}
+textarea:focus,.input:focus{outline:none;border-color:var(--coffee);background:#fff}
+.input-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.input-row label{flex:1;min-width:100px}
+.input-row label span{display:block;font-size:.73rem;color:var(--text-light);margin-bottom:3px}
+.input-row label .input{width:100%}
+
+.btn{
+  display:inline-flex;align-items:center;gap:4px;padding:9px 16px;
+  border:none;border-radius:var(--radius-sm);font-size:.82rem;font-weight:500;
+  cursor:pointer;transition:all var(--transition);font-family:var(--font);
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--deep-coffee);color:#fff}
+.btn-success{background:var(--warm-green);color:#fff}
+.btn-warm{background:var(--light-orange);color:var(--deep-coffee);border:1px solid var(--coffee)}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}
+.btn-danger{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.btn-sm{padding:5px 10px;font-size:.73rem;border-radius:5px}
+.btn-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
+/* ============ MODAL ============ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-sheet{
+  background:#fff;border-radius:20px 20px 0 0;
+  width:100%;max-width:600px;max-height:88vh;max-height:88dvh;
+  overflow-y:auto;padding:20px 16px 32px;
+  box-shadow:0 -8px 40px rgba(0,0,0,.15);
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{
+  width:36px;height:4px;background:#ddd;border-radius:2px;
+  margin:0 auto 16px;
+}
+.modal-title{font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--deep-coffee)}
+
+/* ============ PHOTO GRID ============ */
+.photo-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:8px;
+}
+.photo-card{
+  border-radius:var(--radius-sm);overflow:hidden;
+  background:#f0ebe4;cursor:pointer;aspect-ratio:1;
+  position:relative;border:1px solid var(--border);
+  transition:transform var(--transition);
+}
+.photo-card:active{transform:scale(.96)}
+.photo-card img{width:100%;height:100%;object-fit:cover}
+.photo-card .photo-info{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.5));
+  color:#fff;padding:6px 8px;font-size:.68rem;
+}
+
+/* ============ LIGHTBOX ============ */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:95vw;max-height:90vh;border-radius:4px;object-fit:contain}
+.lightbox .lb-close{
+  position:absolute;top:16px;right:16px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.2);color:#fff;border:none;
+  font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.lightbox .lb-prev,.lightbox .lb-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.2);color:#fff;border:none;
+  font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.lb-prev{left:8px}.lb-next{right:8px}
+
+/* ============ VIDEO CARDS ============ */
+.video-card{
+  background:#fff;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--border);cursor:pointer;
+  transition:transform var(--transition);
+}
+.video-card:active{transform:scale(.97)}
+.video-thumb{
+  aspect-ratio:16/9;background:#e0d5c5;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.video-thumb .play-btn{
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(0,0,0,.6);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+}
+.video-info{padding:10px 12px}
+.video-info .v-title{font-weight:600;font-size:.82rem}
+.video-info .v-date{font-size:.7rem;color:var(--text-light);margin-top:3px}
+
+.video-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.video-modal.open{opacity:1;pointer-events:auto}
+.video-modal-inner{width:95vw;max-width:800px;position:relative}
+.video-modal iframe{width:100%;aspect-ratio:16/9;border-radius:8px;border:none}
+.video-modal .vm-close{
+  position:absolute;top:-36px;right:0;
+  background:none;color:#fff;border:none;font-size:1.5rem;cursor:pointer;
+}
+
+/* ============ FAMILY TREE ============ */
+.tree-container{overflow-x:auto;padding:20px 0}
+.tree-level{display:flex;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.tree-member{
+  background:#fff;border-radius:var(--radius);padding:12px 14px;
+  text-align:center;box-shadow:var(--shadow);border:2px solid var(--coffee);
+  min-width:80px;cursor:pointer;transition:transform var(--transition);
+}
+.tree-member:active{transform:scale(.95)}
+.tree-member .tm-avatar{font-size:2rem;margin-bottom:4px}
+.tree-member .tm-name{font-weight:600;font-size:.8rem}
+.tree-member .tm-relation{font-size:.65rem;color:var(--text-light)}
+.tree-connector{display:flex;justify-content:center;color:var(--coffee);font-size:1.2rem;margin-bottom:8px}
+
+/* ============ CHART ============ */
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-wrap canvas{display:block;max-width:100%}
+
+/* ============ LETTER / CAPSULE CARDS ============ */
+.letter-card{
+  background:#fff;border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);
+  margin-bottom:10px;transition:all var(--transition);
+}
+.letter-card .lc-icon{font-size:1.5rem;margin-bottom:6px}
+.letter-card .lc-title{font-weight:600;font-size:.85rem}
+.letter-card .lc-meta{font-size:.7rem;color:var(--text-light);margin-top:4px}
+.letter-card.locked{opacity:.7;border-style:dashed}
+.letter-card .lc-countdown{font-size:.73rem;color:var(--warm-pink);font-weight:600;margin-top:4px}
+
+/* ============ EMPTY STATE ============ */
+.empty{text-align:center;padding:40px 16px;color:var(--text-light)}
+.empty .big{font-size:3rem;margin-bottom:8px}
+.empty p{font-size:.82rem}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);
+  z-index:9999;background:#4A3728;color:#fff;
+  padding:10px 20px;border-radius:20px;font-size:.8rem;
+  opacity:0;transition:all .3s;pointer-events:none;max-width:90vw;text-align:center;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:#059669}
+.toast.warn{background:#d97706}
+
+/* ============ LOADING SKELETON ============ */
+.skeleton{background:linear-gradient(90deg,#f0ebe4 25%,#e8d5c4 50%,#f0ebe4 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ============ SEARCH BAR ============ */
+.search-bar{display:flex;gap:6px;margin-bottom:10px;align-items:center}
+.search-bar .input{flex:1;min-width:0}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:600px){
+  .tab-nav button{padding:8px 10px;font-size:.72rem}
+  .header h1{font-size:.95rem}
+  .container{padding:8px 8px 90px}
+  .photo-grid{grid-template-columns:repeat(3,1fr);gap:4px}
+  .stats-row{gap:4px}
+  .stat{padding:8px 6px}
+  .stat .num{font-size:1.1rem}
+  .tl-item{padding:10px 10px 10px 22px;margin-left:8px}
+}
+@media(min-width:768px){
+  .photo-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PASSWORD WALL
+     ============================================================ -->
+<div id="passwordWall">
+  <div class="pw-card">
+    <div class="pw-icon">🏠</div>
+    <div class="pw-title">曹家小院</div>
+    <div class="pw-sub">输入密码进入</div>
+    <input type="password" class="pw-input" id="pwInput" placeholder="••••••" maxlength="32" autocomplete="off">
+    <button class="pw-btn" id="pwBtn">进入小院</button>
+    <div class="pw-error" id="pwError"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APP (hidden until auth)
+     ============================================================ -->
+<div id="mainApp" style="display:none">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🏠 曹家小院</h1>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="role-badge" id="roleBadge"></span>
+    <button class="btn-logout" onclick="logout()">退出</button>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav" id="tabNav">
+  <button data-view="quickNote" class="active">📝 随手记</button>
+  <button data-view="timeline">📅 时光轴</button>
+  <button data-view="growth">📈 生长</button>
+  <button data-view="letters">✉️ 信件</button>
+  <button data-view="capsules">🎁 胶囊</button>
+  <button data-view="photos">🖼️ 相册</button>
+  <button data-view="videos">🎬 视频</button>
+  <button data-view="voice">🎙️ 语音</button>
+  <button data-view="family">🌳 家族</button>
+  <button data-view="admin">⚙️ 管理</button>
+</div>
+
+<!-- ============ MAIN CONTAINER ============ -->
+<div class="container">
+
+  <!-- VIEW: Quick Note -->
+  <div class="view active" id="view-quickNote">
+    <div class="stats-row" id="statsRow"></div>
+    <div class="card">
+      <div class="card-title">📝 快速记录</div>
+      <textarea id="quickText" rows="4" placeholder="记录此刻...&#10;比如：宝宝今天第一次翻身了！"></textarea>
+      <div id="quickPhotos" style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveQuickNote()">💾 保存</button>
+        <button class="btn btn-outline" onclick="document.getElementById('quickFile').click()">📷 加照片</button>
+        <input type="file" id="quickFile" accept="image/*" multiple style="display:none" onchange="previewQuickPhotos()">
+        <button class="btn btn-outline" onclick="clearQuickNote()">✕ 清空</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 最近记录</div>
+      <div id="recentNotes"><div class="empty"><div class="big">📭</div><p>还没有记录，开始写第一条吧</p></div></div>
+    </div>
+  </div>
+
+  <!-- VIEW: Timeline -->
+  <div class="view" id="view-timeline">
+    <div class="search-bar">
+      <input type="text" class="input" id="tlSearch" placeholder="🔍 搜索..." oninput="renderTimeline()">
+      <select class="input" style="width:auto;min-width:80px" id="tlFilter" onchange="renderTimeline()">
+        <option value="">全部</option>
+        <option value="milestone">里程碑</option>
+        <option value="health">健康</option>
+        <option value="school">入学</option>
+        <option value="award">获奖</option>
+        <option value="funny">童言</option>
+        <option value="diary">日记</option>
+      </select>
+    </div>
+    <div id="timelineContent"><div class="empty"><div class="big">📅</div><p>加载中...</p></div></div>
+    <div id="tlSentinel"></div>
+  </div>
+
+  <!-- VIEW: Growth Chart -->
+  <div class="view" id="view-growth">
+    <div class="card">
+      <div class="card-title">📈 身高体重生长曲线</div>
+      <div style="display:flex;gap:4px;margin-bottom:10px">
+        <button class="btn btn-sm btn-warm active" onclick="switchChart('height',this)">📏 身高</button>
+        <button class="btn btn-sm btn-warm" onclick="switchChart('weight',this)">⚖️ 体重</button>
+        <button class="btn btn-sm btn-warm" onclick="switchChart('both',this)">📊 合并</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="growthCanvas" width="700" height="360"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📏 添加测量数据</div>
+      <div class="input-row">
+        <label><span>日期</span><input type="date" class="input" id="measDate"></label>
+        <label><span>身高(cm)</span><input type="number" class="input" id="measHeight" placeholder="选填" step="0.1"></label>
+        <label><span>体重(kg)</span><input type="number" class="input" id="measWeight" placeholder="选填" step="0.1"></label>
+      </div>
+      <button class="btn btn-primary" onclick="addMeasurement()">📏 记录</button>
+    </div>
+    <div id="growthHistory"></div>
+  </div>
+
+  <!-- VIEW: Letters -->
+  <div class="view" id="view-letters">
+    <button class="btn btn-primary" style="margin-bottom:12px" onclick="showLetterForm()">✍️ 写一封信</button>
+    <div id="lettersList"><div class="empty"><div class="big">✉️</div><p>还没有信件</p></div></div>
+  </div>
+
+  <!-- VIEW: Time Capsules -->
+  <div class="view" id="view-capsules">
+    <button class="btn btn-primary" style="margin-bottom:12px" onclick="showCapsuleForm()">🎁 埋一个胶囊</button>
+    <div id="capsulesList"><div class="empty"><div class="big">🎁</div><p>还没有时光胶囊</p></div></div>
+  </div>
+
+  <!-- VIEW: Photos -->
+  <div class="view" id="view-photos">
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="btn btn-primary" onclick="document.getElementById('photoUpload').click()">📷 上传照片</button>
+      <input type="file" id="photoUpload" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(this.files)">
+      <button class="btn btn-outline" onclick="renderPhotos()">🔄 刷新</button>
+    </div>
+    <div class="photo-grid" id="photoGrid"><div class="empty"><div class="big">🖼️</div><p>加载中...</p></div></div>
+  </div>
+
+  <!-- VIEW: Videos -->
+  <div class="view" id="view-videos">
+    <button class="btn btn-primary" style="margin-bottom:10px" onclick="showVideoForm()">🎬 嵌入B站视频</button>
+    <div id="videosList"><div class="empty"><div class="big">🎬</div><p>还没有视频</p></div></div>
+  </div>
+
+  <!-- VIEW: Voice Records -->
+  <div class="view" id="view-voice">
+    <div class="card">
+      <div class="card-title">🎙️ 语音记录</div>
+      <p style="font-size:.78rem;color:var(--text-light);margin-bottom:10px">
+        用手机录音功能录制后，通过管理面板上传文件链接添加。
+      </p>
+    </div>
+    <div id="voiceList"><div class="empty"><div class="big">🎙️</div><p>还没有语音记录</p></div></div>
+  </div>
+
+  <!-- VIEW: Family Tree -->
+  <div class="view" id="view-family">
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="btn btn-primary" onclick="showMemberForm()">👤 添加成员</button>
+    </div>
+    <div class="tree-container" id="treeContainer"></div>
+  </div>
+
+  <!-- VIEW: Admin -->
+  <div class="view" id="view-admin">
+    <div class="card">
+      <div class="card-title">💾 数据备份</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="exportBackup()">📥 导出备份 (ZIP)</button>
+        <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📤 导入恢复</button>
+        <input type="file" id="importFile" accept=".zip" style="display:none" onchange="importBackup(this.files[0])">
+      </div>
+      <p style="font-size:.7rem;color:var(--text-light);margin-top:8px">
+        建议每月导出一次，保存到电脑或移动硬盘。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">🔑 密码管理</div>
+      <div class="input-row">
+        <label><span>管理员密码</span><input type="password" class="input" id="cfgAdminPwd" placeholder="留空不修改"></label>
+        <label><span>家人密码</span><input type="password" class="input" id="cfgFamilyPwd" placeholder="留空不修改"></label>
+        <label><span>亲戚密码</span><input type="password" class="input" id="cfgRelPwd" placeholder="留空不修改"></label>
+      </div>
+      <button class="btn btn-primary" onclick="updatePasswords()">💾 更新密码</button>
+    </div>
+    <div class="card">
+      <div class="card-title">👶 孩子信息</div>
+      <div class="input-row">
+        <label><span>名字</span><input type="text" class="input" id="cfgChildName"></label>
+        <label><span>出生日期</span><input type="date" class="input" id="cfgChildBirth"></label>
+      </div>
+      <button class="btn btn-primary" onclick="updateChildInfo()">💾 更新</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 访问日志 (最近20条)</div>
+      <div id="accessLogList" style="font-size:.73rem"></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FAB -->
+<button class="fab" id="fabBtn" onclick="openQuickNote()">✚</button>
+
+</div><!-- /mainApp -->
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close">✕</button>
+  <button class="lb-prev" onclick="event.stopPropagation();lbNav(-1)">◀</button>
+  <button class="lb-next" onclick="event.stopPropagation();lbNav(1)">▶</button>
+  <img id="lbImg" onclick="event.stopPropagation()">
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-inner">
+    <button class="vm-close" onclick="closeVideo()">✕</button>
+    <iframe id="videoIframe" allowfullscreen allow="autoplay;encrypted-media"></iframe>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// 曹家小院 — JavaScript (全功能)
+// ============================================================
+
+// ==================== CONFIG ====================
+const SUPABASE_URL = 'https://nyhkczxlzpsyecsnscgt.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_7iCQ17nrZVSDYfZKMP3TXQ_mQUpw8Sm';
+const PAGE_SIZE = 20;
+
+let currentRole = null;
+let childBirthDate = null;
+let childName = '';
+let records = [];
+let photos = [];
+let photoData = [];
+let lbIndex = 0;
+
+// ==================== AUTH MODULE ====================
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getAuthHeaders() {
+  return {
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'x-user-role': currentRole || 'none'
+  };
+}
+
+async function api(method, path, body) {
+  const url = SUPABASE_URL + path;
+  const headers = getAuthHeaders();
+  if (method === 'POST' || method === 'PATCH' || method === 'PUT') {
+    headers['Content-Type'] = 'application/json';
+    headers['Prefer'] = 'return=representation';
+  }
+  const opts = { method, headers };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const res = await fetch(url, opts);
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(method + ' ' + path + ' → ' + res.status + ': ' + err);
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : [];
+  } catch(e) {
+    if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError')) {
+      throw new Error('网络连接失败，请检查网络后刷新');
+    }
+    throw e;
+  }
+}
+
+async function checkConnection() {
+  try {
+    await api('GET', '/rest/v1/site_config?select=key&limit=1');
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+// ==================== LOGIN ====================
+async function login() {
+  const pwd = document.getElementById('pwInput').value.trim();
+  if (!pwd) { showPwError('请输入密码'); return; }
+
+  const btn = document.getElementById('pwBtn');
+  btn.textContent = '验证中...'; btn.disabled = true;
+
+  const hash = await sha256(pwd);
+  try {
+    const configs = await api('GET', '/rest/v1/site_config?select=key,value');
+    let role = null;
+    for (const c of configs) {
+      if (c.key === 'admin_password_hash' && c.value === hash) role = 'admin';
+      if (c.key === 'family_password_hash' && c.value === hash) role = 'family';
+      if (c.key === 'relative_password_hash' && c.value === hash) role = 'relative';
+      if (c.key === 'child_name') childName = c.value;
+      if (c.key === 'child_birth_date') childBirthDate = c.value;
+    }
+    if (role) {
+      currentRole = role;
+      sessionStorage.setItem('family_role', role);
+      localStorage.setItem('family_session', JSON.stringify({role: role, ts: Date.now()}));
+      // Log access
+      try { await api('POST', '/rest/v1/access_log', {role: role, action: 'login'}); } catch(e){}
+      showMainApp();
+    } else {
+      showPwError('密码错误，请重试');
+      try { await api('POST', '/rest/v1/access_log', {role: 'failed', action: 'login_failed'}); } catch(e){}
+    }
+  } catch(e) {
+    showPwError('连接失败: ' + e.message);
+  }
+  btn.textContent = '进入小院'; btn.disabled = false;
+}
+
+function showPwError(msg) {
+  const el = document.getElementById('pwError');
+  el.textContent = msg;
+  setTimeout(() => el.textContent = '', 3000);
+}
+
+function showMainApp() {
+  document.getElementById('passwordWall').classList.add('hidden');
+  document.getElementById('mainApp').style.display = '';
+  document.getElementById('roleBadge').textContent =
+    currentRole === 'admin' ? '👑 管理员' : currentRole === 'family' ? '👨‍👩‍👧 家人' : '👀 访客';
+  initApp();
+}
+
+function logout() {
+  currentRole = null;
+  sessionStorage.removeItem('family_role');
+  localStorage.removeItem('family_session');
+  document.getElementById('passwordWall').classList.remove('hidden');
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('pwInput').value = '';
+}
+
+// Session restore
+async function tryRestoreSession() {
+  const sess = localStorage.getItem('family_session');
+  if (sess) {
+    try {
+      const s = JSON.parse(sess);
+      if (Date.now() - s.ts < 30 * 24 * 60 * 60 * 1000) { // 30 days
+        currentRole = s.role;
+        showMainApp();
+        return true;
+      }
+    } catch(e){}
+  }
+  return false;
+}
+
+// ==================== APP INIT ====================
+async function initApp() {
+  // Load child info
+  try {
+    const cfgs = await api('GET', '/rest/v1/site_config?select=key,value');
+    for (const c of cfgs) {
+      if (c.key === 'child_name') childName = c.value;
+      if (c.key === 'child_birth_date') childBirthDate = c.value;
+    }
+  } catch(e) { console.error('Load config failed:', e); }
+
+  // Show/hide admin tab
+  if (currentRole !== 'admin') {
+    const adminBtn = document.querySelector('[data-view="admin"]');
+    if (adminBtn) adminBtn.style.display = 'none';
+  }
+
+  switchView('quickNote', document.querySelector('[data-view="quickNote"]'));
+  loadStats();
+  loadRecentNotes();
+  autoBackup();
+}
+
+// ==================== VIEW SWITCHING ====================
+function switchView(name, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-nav button').forEach(b => b.classList.remove('active'));
+
+  const view = document.getElementById('view-' + name);
+  if (view) view.classList.add('active');
+  if (btn) btn.classList.add('active');
+
+  // Lazy load
+  if (name === 'timeline') renderTimeline();
+  if (name === 'growth') renderGrowthChart();
+  if (name === 'letters') renderLetters();
+  if (name === 'capsules') renderCapsules();
+  if (name === 'photos') renderPhotos();
+  if (name === 'videos') renderVideos();
+  if (name === 'voice') renderVoiceRecords();
+  if (name === 'family') renderFamilyTree();
+  if (name === 'admin') renderAdminPanel();
+}
+
+// ==================== STATS ====================
+async function loadStats() {
+  try {
+    const data = await api('GET', '/rest/v1/milestones?select=*&order=date.desc');
+    records = data || [];
+    const total = records.length;
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
+    const monthCount = records.filter(r => r.date >= monthStart).length;
+
+    let totalPrice = 0, priceCount = 0;
+    // For growth: count measurements
+    let measCount = records.filter(r => r.height_cm || r.weight_kg).length;
+
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat"><div class="num">${total}</div><div class="lbl">总记录数</div></div>
+      <div class="stat"><div class="num">${monthCount}</div><div class="lbl">本月新增</div></div>
+      <div class="stat"><div class="num">${measCount}</div><div class="lbl">测量记录</div></div>
+      <div class="stat"><div class="num">${records.length > 0 ? records[0].date : '--'}</div><div class="lbl">最近记录</div></div>
+    `;
+  } catch(e) { console.error('Load stats:', e); }
+}
+
+// ==================== QUICK NOTE ====================
+let quickFiles = [];
+
+function openQuickNote() {
+  switchView('quickNote', document.querySelector('[data-view="quickNote"]'));
+  document.getElementById('quickText').focus();
+}
+
+function previewQuickPhotos() {
+  const files = document.getElementById('quickFile').files;
+  quickFiles = Array.from(files);
+  const container = document.getElementById('quickPhotos');
+  container.innerHTML = '';
+  quickFiles.forEach((f, i) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:60px;height:60px;border-radius:6px;object-fit:cover;border:1px solid var(--border)';
+      container.appendChild(img);
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+function clearQuickNote() {
+  document.getElementById('quickText').value = '';
+  document.getElementById('quickPhotos').innerHTML = '';
+  quickFiles = [];
+  document.getElementById('quickFile').value = '';
+}
+
+async function saveQuickNote() {
+  const text = document.getElementById('quickText').value.trim();
+  if (!text) { toast('请写点内容再保存', 'warn'); return; }
+
+  const photoUrls = [];
+  // Upload photos if any
+  for (const file of quickFiles) {
+    try {
+      const url = await compressAndUpload(file);
+      photoUrls.push(url);
+    } catch(e) { toast('照片上传失败: ' + e.message, 'warn'); }
+  }
+
+  const today = new Date().toISOString().split('T')[0];
+  const age = childBirthDate ? calcAge(childBirthDate, today) : null;
+
+  const record = {
+    type: 'diary',
+    title: text.slice(0, 40) + (text.length > 40 ? '...' : ''),
+    description: text,
+    date: today,
+    age_days: age ? age.days : null,
+    age_text: age ? age.text : '',
+    photo_urls: photoUrls,
+    tags: ['diary'],
+    created_by: currentRole
+  };
+
+  try {
+    await api('POST', '/rest/v1/milestones', record);
+    toast('已保存 ✅', 'success');
+    clearQuickNote();
+    loadStats();
+    loadRecentNotes();
+  } catch(e) {
+    toast('保存失败: ' + e.message, 'warn');
+  }
+}
+
+async function loadRecentNotes() {
+  try {
+    const data = await api('GET', '/rest/v1/milestones?select=*&order=date.desc&limit=10');
+    const container = document.getElementById('recentNotes');
+    if (!data || data.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">📭</div><p>还没有记录，开始写第一条吧</p></div>';
+      return;
+    }
+    container.innerHTML = data.map(r => `
+      <div class="tl-item" onclick="expandTimelineItem('${r.id}', this)">
+        <span class="tl-icon">${typeIcon(r.type)}</span>
+        <div class="tl-title">${esc(r.title)}</div>
+        <div class="tl-date">${r.date}${r.age_text ? ' · ' + r.age_text : ''}</div>
+        <div class="tl-desc">${esc(r.description || '')}</div>
+        <div class="tl-detail" id="detail-${r.id}">
+          ${(r.description || '').replace(/\n/g,'<br>')}
+          ${(r.photo_urls || []).map(u => `<img src="${u}" loading="lazy" onclick="event.stopPropagation();openLightbox('${u}')">`).join('')}
+        </div>
+      </div>
+    `).join('');
+  } catch(e) { console.error('Recent:', e); }
+}
+
+// ==================== TIMELINE ====================
+async function renderTimeline() {
+  const container = document.getElementById('timelineContent');
+  container.innerHTML = '<div class="empty"><div class="big">⏳</div><p>加载中...</p></div>';
+
+  const search = document.getElementById('tlSearch').value.trim().toLowerCase();
+  const filter = document.getElementById('tlFilter').value;
+
+  let query = '/rest/v1/milestones?select=*&order=date.desc&limit=100';
+  try {
+    records = await api('GET', query) || [];
+    let filtered = records;
+    if (search) {
+      filtered = filtered.filter(r =>
+        (r.title || '').toLowerCase().includes(search) ||
+        (r.description || '').toLowerCase().includes(search)
+      );
+    }
+    if (filter) filtered = filtered.filter(r => r.type === filter || (r.tags || []).includes(filter));
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">📭</div><p>没有找到匹配的记录</p></div>';
+      return;
+    }
+
+    // Group by year-month
+    let html = '';
+    let lastYear = '', lastMonth = '';
+    filtered.forEach(r => {
+      const parts = r.date.split('-');
+      const year = parts[0], month = parts[1];
+      if (year !== lastYear) {
+        html += `<div class="tl-year">${year}年</div>`;
+        lastMonth = '';
+      }
+      if (month !== lastMonth) {
+        html += `<div class="tl-month">${parseInt(month)}月</div>`;
+      }
+      lastYear = year; lastMonth = month;
+
+      html += `
+        <div class="tl-item" onclick="expandTimelineItem('${r.id}', this)">
+          <span class="tl-icon">${typeIcon(r.type)}</span>
+          <div class="tl-title">${esc(r.title)}</div>
+          <div class="tl-date">${r.date}${r.age_text ? ' · ' + r.age_text : ''}</div>
+          <div class="tl-desc">${esc(r.description || '')}</div>
+          ${(r.photo_urls || []).length > 0 ? `
+            <div class="tl-photos">${(r.photo_urls || []).slice(0,4).map(u =>
+              `<img class="tl-thumb" src="${u}" loading="lazy" onclick="event.stopPropagation();openLightbox('${u}')">`
+            ).join('')}${r.photo_urls.length > 4 ? `<span style="font-size:.7rem;color:var(--text-light);align-self:center">+${r.photo_urls.length-4}</span>` : ''}</div>
+          ` : ''}
+          ${(r.tags || []).length > 0 ? `<div class="tl-tags">${(r.tags||[]).map(t => `<span class="tl-tag">${t}</span>`).join('')}</div>` : ''}
+          <div class="tl-detail" id="detail-${r.id}">
+            ${(r.description || '').replace(/\n/g,'<br>')}
+            ${r.height_cm ? `<br>📏 身高: ${r.height_cm}cm` : ''}
+            ${r.weight_kg ? `<br>⚖️ 体重: ${r.weight_kg}kg` : ''}
+            ${(r.photo_urls || []).map(u => `<img src="${u}" loading="lazy" onclick="event.stopPropagation();openLightbox('${u}')" style="max-width:100%;border-radius:8px;margin:4px 0">`).join('')}
+            ${currentRole === 'admin' ? `<br><button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="event.stopPropagation();deleteMilestone('${r.id}')">🗑 删除</button>` : ''}
+          </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+  } catch(e) {
+    container.innerHTML = `<div class="empty"><div class="big">⚠️</div><p>加载失败: ${esc(e.message)}</p></div>`;
+  }
+}
+
+function expandTimelineItem(id, el) {
+  const detail = el.querySelector('.tl-detail');
+  if (detail) detail.classList.toggle('show');
+}
+
+async function deleteMilestone(id) {
+  if (!confirm('确认删除这条记录？此操作不可恢复。')) return;
+  try {
+    await api('DELETE', '/rest/v1/milestones?id=eq.' + encodeURIComponent(id));
+    toast('已删除', 'success');
+    renderTimeline();
+    loadStats();
+    loadRecentNotes();
+  } catch(e) { toast('删除失败: ' + e.message, 'warn'); }
+}
+
+// ==================== PHOTO UPLOAD & GALLERY ====================
+function compressImage(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        let w = img.width, h = img.height;
+        const ratio = Math.min(maxDim / Math.max(w, h), 1);
+        w = Math.round(w * ratio); h = Math.round(h * ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(function(blob) {
+          resolve({ blob, w, h });
+        }, 'image/webp', quality);
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function compressAndUpload(file) {
+  // Compress to full size (2560px, quality 0.85)
+  const full = await compressImage(file, 2560, 0.85);
+  // Compress thumbnail (400px, quality 0.75)
+  const thumb = await compressImage(file, 400, 0.75);
+
+  const fullName = 'photos/' + Date.now() + '_full.webp';
+  const thumbName = 'photos/' + Date.now() + '_thumb.webp';
+
+  // Upload full
+  const fullUrl = SUPABASE_URL + '/storage/v1/object/' + fullName;
+  await fetch(fullUrl, {
+    method: 'PUT',
+    headers: { ...getAuthHeaders(), 'Content-Type': 'image/webp' },
+    body: full.blob
+  });
+
+  // Upload thumb
+  const thumbUrl = SUPABASE_URL + '/storage/v1/object/' + thumbName;
+  await fetch(thumbUrl, {
+    method: 'PUT',
+    headers: { ...getAuthHeaders(), 'Content-Type': 'image/webp' },
+    body: thumb.blob
+  });
+
+  // Insert photo record
+  await api('POST', '/rest/v1/photos', {
+    title: file.name.replace(/\.[^.]+$/, ''),
+    url_full: fullUrl,
+    url_thumb: thumbUrl,
+    width: full.w,
+    height: full.h,
+    file_size_kb: Math.round(full.blob.size / 1024),
+    taken_at: new Date().toISOString().split('T')[0],
+    uploaded_by: currentRole,
+    tags: []
+  });
+
+  return fullUrl;
+}
+
+async function handlePhotoUpload(files) {
+  const arr = Array.from(files);
+  toast('正在上传 ' + arr.length + ' 张照片...', 'success');
+  for (const f of arr) {
+    try {
+      await compressAndUpload(f);
+    } catch(e) {
+      toast('上传失败: ' + f.name + ' - ' + e.message, 'warn');
+    }
+  }
+  toast('上传完成 ✅', 'success');
+  document.getElementById('photoUpload').value = '';
+  renderPhotos();
+}
+
+async function renderPhotos() {
+  const container = document.getElementById('photoGrid');
+  container.innerHTML = '<div class="skeleton" style="height:200px"></div>';
+  try {
+    photoData = await api('GET', '/rest/v1/photos?select=*&order=taken_at.desc&limit=60') || [];
+    if (photoData.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">🖼️</div><p>还没有照片，点击上方按钮上传</p></div>';
+      return;
+    }
+    container.innerHTML = photoData.map((p, i) => `
+      <div class="photo-card" onclick="openLightbox('${esc(p.url_full)}')">
+        <img src="${p.url_thumb}" loading="lazy" alt="${esc(p.title||'')}">
+        <div class="photo-info">${esc(p.title || p.taken_at || '')}</div>
+      </div>
+    `).join('');
+  } catch(e) {
+    container.innerHTML = `<div class="empty"><div class="big">⚠️</div><p>加载失败</p></div>`;
+  }
+}
+
+// ==================== LIGHTBOX ====================
+function openLightbox(url) {
+  // Find index in current photo list
+  lbIndex = photoData.findIndex(p => p.url_full === url);
+  if (lbIndex < 0) lbIndex = 0;
+  showLbImage();
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function showLbImage() {
+  const p = photoData[lbIndex];
+  document.getElementById('lbImg').src = p ? p.url_full : '';
+}
+
+function lbNav(dir) {
+  lbIndex = (lbIndex + dir + photoData.length) % photoData.length;
+  showLbImage();
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ==================== GROWTH CHART ====================
+let currentChart = 'height';
+
+function switchChart(type, btn) {
+  currentChart = type;
+  const btns = btn.parentElement.querySelectorAll('button');
+  btns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrowthChart();
+}
+
+async function renderGrowthChart() {
+  const canvas = document.getElementById('growthCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = 360 * dpr;
+  canvas.style.width = rect.width + 'px';
+  canvas.style.height = '360px';
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width, H = 360;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#FFF8F0';
+  ctx.fillRect(0, 0, W, H);
+
+  // Margin
+  const M = { top: 20, right: 20, bottom: 40, left: 50 };
+
+  // Load data
+  let data;
+  try {
+    data = await api('GET', '/rest/v1/milestones?select=*&order=date.asc') || [];
+  } catch(e) { data = records; }
+
+  const points = [];
+  if (childBirthDate) {
+    data.filter(r => r.height_cm || r.weight_kg).forEach(r => {
+      const age = calcAgeMonths(childBirthDate, r.date);
+      if (age >= 0) points.push({ age, height: r.height_cm, weight: r.weight_kg, date: r.date });
+    });
+  }
+  points.sort((a,b) => a.age - b.age);
+
+  // Find ranges
+  const maxAge = points.length > 0 ? Math.max(...points.map(p => p.age), 24) : 24;
+  const minAge = 0;
+
+  if (currentChart === 'height' || currentChart === 'both') {
+    drawChart(ctx, points, M, W, H, minAge, maxAge, 'height', '身高 (cm)', '#D4A574', 40, 120);
+  }
+  if (currentChart === 'weight' || currentChart === 'both') {
+    drawChart(ctx, points, M, W, H, minAge, maxAge, 'weight', '体重 (kg)', '#A8C5A0', 0, 25);
+  }
+  if (currentChart === 'both') {
+    // Legend
+    ctx.fillStyle = '#D4A574'; ctx.fillRect(W-170, 30, 14, 14);
+    ctx.fillStyle = '#4A3728'; ctx.font = '12px sans-serif'; ctx.fillText('身高', W-152, 42);
+    ctx.fillStyle = '#A8C5A0'; ctx.fillRect(W-100, 30, 14, 14);
+    ctx.fillStyle = '#4A3728'; ctx.fillText('体重', W-82, 42);
+  }
+}
+
+function drawChart(ctx, points, M, W, H, minAge, maxAge, field, label, color, yMin, yMax) {
+  const pw = W - M.left - M.right, ph = H - M.top - M.bottom;
+
+  // Axes
+  ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(M.left, M.top); ctx.lineTo(M.left, H - M.bottom); ctx.lineTo(W - M.right, H - M.bottom);
+  ctx.stroke();
+
+  // Y axis labels
+  ctx.fillStyle = '#8B7355'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+  const ySteps = 5;
+  for (let i = 0; i <= ySteps; i++) {
+    const val = yMin + (yMax - yMin) * i / ySteps;
+    const y = H - M.bottom - ph * i / ySteps;
+    ctx.fillText(Math.round(val), M.left - 6, y + 3);
+    ctx.strokeStyle = '#f0ebe4'; ctx.beginPath();
+    ctx.moveTo(M.left, y); ctx.lineTo(W - M.right, y); ctx.stroke();
+  }
+
+  // X axis labels
+  ctx.textAlign = 'center';
+  const xSteps = Math.min(12, Math.ceil(maxAge / 3));
+  for (let i = 0; i <= xSteps; i++) {
+    const val = minAge + (maxAge - minAge) * i / xSteps;
+    const x = M.left + pw * i / xSteps;
+    ctx.fillText(Math.round(val) + '月', x, H - M.bottom + 16);
+  }
+  ctx.fillText('月龄', W - M.right, H - M.bottom + 16);
+
+  // Data points
+  if (points.length === 0) {
+    ctx.fillStyle = '#8B7355'; ctx.textAlign = 'center'; ctx.font = '14px sans-serif';
+    ctx.fillText('暂无数据，添加测量记录后显示曲线', W/2, H/2);
+    return;
+  }
+
+  const filtered = points.filter(p => p[field] != null);
+  if (filtered.length < 1) return;
+
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  filtered.forEach((p, i) => {
+    const x = M.left + pw * (p.age - minAge) / (maxAge - minAge || 1);
+    const y = H - M.bottom - ph * (p[field] - yMin) / (yMax - yMin || 1);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Dots
+  filtered.forEach(p => {
+    const x = M.left + pw * (p.age - minAge) / (maxAge - minAge || 1);
+    const y = H - M.bottom - ph * (p[field] - yMin) / (yMax - yMin || 1);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#4A3728'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(p[field], x, y - 8);
+  });
+
+  // Label
+  ctx.fillStyle = color; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(label, M.left + 6, M.top + 14);
+}
+
+async function addMeasurement() {
+  const date = document.getElementById('measDate').value;
+  const height = document.getElementById('measHeight').value;
+  const weight = document.getElementById('measWeight').value;
+
+  if (!date) { toast('请选择日期', 'warn'); return; }
+  if (!height && !weight) { toast('至少填身高或体重', 'warn'); return; }
+
+  const age = childBirthDate ? calcAge(childBirthDate, date) : null;
+  const record = {
+    type: 'health',
+    title: '📏 ' + (height ? height + 'cm' : '') + (height && weight ? ' / ' : '') + (weight ? weight + 'kg' : ''),
+    date: date,
+    age_days: age ? age.days : null,
+    age_text: age ? age.text : '',
+    height_cm: height ? parseFloat(height) : null,
+    weight_kg: weight ? parseFloat(weight) : null,
+    tags: ['health'],
+    created_by: currentRole
+  };
+
+  try {
+    await api('POST', '/rest/v1/milestones', record);
+    toast('已记录 ✅', 'success');
+    document.getElementById('measDate').value = '';
+    document.getElementById('measHeight').value = '';
+    document.getElementById('measWeight').value = '';
+    renderGrowthChart();
+    loadStats();
+  } catch(e) { toast('保存失败: ' + e.message, 'warn'); }
+}
+
+// ==================== LETTERS ====================
+async function renderLetters() {
+  const container = document.getElementById('lettersList');
+  try {
+    const data = await api('GET', '/rest/v1/letters?select=*&order=created_at.desc') || [];
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">✉️</div><p>还没有信件</p></div>';
+      return;
+    }
+    container.innerHTML = data.map(l => {
+      const isLocked = !l.is_unlocked && currentRole !== 'admin';
+      const now = new Date();
+      const unlockDate = l.unlock_at_date ? new Date(l.unlock_at_date) : null;
+      const daysLeft = unlockDate ? Math.ceil((unlockDate - now) / (1000*60*60*24)) : 0;
+
+      const ageYears = l.unlock_at_age;
+      const canView = !isLocked || currentRole === 'admin';
+      return `
+        <div class="letter-card ${isLocked ? 'locked' : ''}" onclick="${canView ? `viewLetter('${l.id}')` : ''}">
+          <div class="lc-icon">${isLocked ? '🔒' : '✉️'}</div>
+          <div class="lc-title">${esc(l.title)}</div>
+          <div class="lc-meta">${new Date(l.created_at).toLocaleDateString('zh-CN')}</div>
+          ${isLocked ? `<div class="lc-countdown">🔐 ${ageYears}岁解锁${unlockDate ? ' · ' + unlockDate.toLocaleDateString('zh-CN') : ''}${daysLeft > 0 ? ' · 还有' + daysLeft + '天' : ' · 已可解锁'}</div>` : ''}
+          ${canView ? `<div style="font-size:.78rem;margin-top:8px;line-height:1.6;white-space:pre-wrap;color:var(--text)">${esc(l.content)}</div>` : ''}
+        </div>`;
+    }).join('');
+  } catch(e) { container.innerHTML = '<div class="empty"><p>加载失败</p></div>'; }
+}
+
+function showLetterForm() {
+  if (currentRole !== 'admin') { toast('只有管理员可以写信', 'warn'); return; }
+  document.getElementById('modalTitle').textContent = '✍️ 写一封信';
+  document.getElementById('modalBody').innerHTML = `
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">标题</span>
+    <input class="input" id="letterTitle" placeholder="如：给1岁的你"></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">内容</span>
+    <textarea id="letterContent" rows="8" placeholder="亲爱的宝宝..."></textarea></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">几岁可看</span>
+    <input type="number" class="input" id="letterAge" value="18" min="1" max="99"></label>
+    <button class="btn btn-primary" onclick="saveLetter()">💾 保存</button>
+  `;
+  openModal();
+}
+
+async function saveLetter() {
+  const title = document.getElementById('letterTitle').value.trim();
+  const content = document.getElementById('letterContent').value.trim();
+  const age = parseInt(document.getElementById('letterAge').value) || 18;
+
+  if (!title || !content) { toast('标题和内容不能为空', 'warn'); return; }
+
+  const unlockDate = childBirthDate ? new Date(childBirthDate) : new Date();
+  if (childBirthDate) unlockDate.setFullYear(unlockDate.getFullYear() + age);
+
+  try {
+    await api('POST', '/rest/v1/letters', {
+      title, content,
+      unlock_at_age: age,
+      unlock_at_date: unlockDate.toISOString().split('T')[0],
+      is_unlocked: age <= 0
+    });
+    toast('信件已保存 ✅', 'success');
+    closeModal();
+    renderLetters();
+  } catch(e) { toast('保存失败: ' + e.message, 'warn'); }
+}
+
+// ==================== TIME CAPSULES ====================
+async function renderCapsules() {
+  const container = document.getElementById('capsulesList');
+  try {
+    const data = await api('GET', '/rest/v1/time_capsules?select=*&order=created_at.desc') || [];
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">🎁</div><p>还没有时光胶囊</p></div>';
+      return;
+    }
+    container.innerHTML = data.map(c => {
+      const isLocked = !c.is_unlocked && currentRole !== 'admin';
+      const unlockDate = new Date(c.unlock_at_date);
+      const now = new Date();
+      const daysLeft = Math.ceil((unlockDate - now) / (1000*60*60*24));
+      const canView = !isLocked || currentRole === 'admin';
+      return `
+        <div class="letter-card ${isLocked ? 'locked' : ''}" onclick="${canView ? `viewCapsule('${c.id}')` : ''}">
+          <div class="lc-icon">${isLocked ? '🔒' : '🎁'}</div>
+          <div class="lc-title">${esc(c.title)}</div>
+          <div class="lc-meta">由 ${c.created_by} 埋下 · ${new Date(c.created_at).toLocaleDateString('zh-CN')}</div>
+          ${isLocked ? `<div class="lc-countdown">⏳ 解锁倒计时: ${Math.floor(daysLeft/365)}年${daysLeft%365}天 · ${unlockDate.toLocaleDateString('zh-CN')}</div>` : ''}
+          ${canView ? `<div style="font-size:.78rem;margin-top:8px;line-height:1.6;white-space:pre-wrap">${esc(c.content)}</div>` : ''}
+        </div>`;
+    }).join('');
+  } catch(e) { container.innerHTML = '<div class="empty"><p>加载失败</p></div>'; }
+}
+
+function showCapsuleForm() {
+  document.getElementById('modalTitle').textContent = '🎁 埋一个时光胶囊';
+  document.getElementById('modalBody').innerHTML = `
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">标题</span>
+    <input class="input" id="capsuleTitle" placeholder="如：给6岁的小宝"></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">想说的话</span>
+    <textarea id="capsuleContent" rows="6" placeholder="写下你想对未来某一天的ta说的话..."></textarea></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">解锁日期</span>
+    <input type="date" class="input" id="capsuleDate"></label>
+    <button class="btn btn-primary" onclick="saveCapsule()">🎁 埋下胶囊</button>
+  `;
+  // Default unlock date: 6 years from birth
+  if (childBirthDate) {
+    const d = new Date(childBirthDate);
+    d.setFullYear(d.getFullYear() + 6);
+    document.getElementById('capsuleDate').value = d.toISOString().split('T')[0];
+  }
+  openModal();
+}
+
+async function saveCapsule() {
+  const title = document.getElementById('capsuleTitle').value.trim();
+  const content = document.getElementById('capsuleContent').value.trim();
+  const date = document.getElementById('capsuleDate').value;
+
+  if (!title || !content || !date) { toast('请填写完整', 'warn'); return; }
+  try {
+    await api('POST', '/rest/v1/time_capsules', {
+      title, content,
+      unlock_at_date: date,
+      is_unlocked: new Date(date) <= new Date(),
+      created_by: currentRole
+    });
+    toast('胶囊已埋下 ✅', 'success');
+    closeModal();
+    renderCapsules();
+  } catch(e) { toast('保存失败: ' + e.message, 'warn'); }
+}
+
+// ==================== VIDEOS ====================
+async function renderVideos() {
+  const container = document.getElementById('videosList');
+  try {
+    const data = await api('GET', '/rest/v1/videos?select=*&order=created_at.desc') || [];
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">🎬</div><p>还没有视频，点击上方按钮添加B站视频</p></div>';
+      return;
+    }
+    container.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">' +
+      data.map(v => `
+        <div class="video-card" onclick="playVideo('${v.bilibili_embed_url}')">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="v-title">${esc(v.title)}</div>
+            <div class="v-date">${v.recorded_at || ''}</div>
+            ${v.description ? `<div style="font-size:.73rem;color:var(--text-light);margin-top:4px">${esc(v.description)}</div>` : ''}
+          </div>
+        </div>
+      `).join('') + '</div>';
+    if (currentRole === 'admin') {
+      container.innerHTML += '<div style="margin-top:12px;font-size:.7rem;color:var(--text-light)">管理员可删除视频</div>';
+    }
+  } catch(e) {
+    container.innerHTML = `<div class="empty"><p>加载失败: ${esc(e.message)}</p></div>`;
+  }
+}
+
+function showVideoForm() {
+  document.getElementById('modalTitle').textContent = '🎬 嵌入B站视频';
+  document.getElementById('modalBody').innerHTML = `
+    <p style="font-size:.78rem;color:var(--text-light);margin-bottom:10px">
+      1. 在B站上传视频，设置"仅自己可见"<br>
+      2. 复制视频的BV号或完整链接<br>
+      3. 粘贴在下方
+    </p>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">BV号或链接</span>
+    <input class="input" id="bvInput" placeholder="BV1xx411c7mD 或完整URL"></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">标题</span>
+    <input class="input" id="videoTitle" placeholder="如：宝宝第一次走路"></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">描述（选填）</span>
+    <textarea id="videoDesc" rows="3" placeholder="简短描述..."></textarea></label>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">拍摄日期</span>
+    <input type="date" class="input" id="videoDate"></label>
+    <button class="btn btn-primary" onclick="saveVideo()">💾 添加</button>
+  `;
+  document.getElementById('videoDate').value = new Date().toISOString().split('T')[0];
+  openModal();
+}
+
+async function saveVideo() {
+  const raw = document.getElementById('bvInput').value.trim();
+  const title = document.getElementById('videoTitle').value.trim();
+  const desc = document.getElementById('videoDesc').value.trim();
+  const date = document.getElementById('videoDate').value;
+
+  if (!raw || !title) { toast('BV号和标题必填', 'warn'); return; }
+
+  // Extract BV number
+  let bv = raw;
+  if (raw.includes('bilibili.com')) {
+    const m = raw.match(/BV[a-zA-Z0-9]+/);
+    if (m) bv = m[0];
+  }
+  if (!bv.match(/^BV[a-zA-Z0-9]+$/)) { toast('无效的BV号格式', 'warn'); return; }
+
+  const embedUrl = 'https://player.bilibili.com/player.html?bvid=' + bv + '&high_quality=1&autoplay=0';
+
+  try {
+    await api('POST', '/rest/v1/videos', {
+      title, description: desc,
+      bilibili_bv: bv,
+      bilibili_embed_url: embedUrl,
+      recorded_at: date,
+      uploaded_by: currentRole
+    });
+    toast('视频已添加 ✅', 'success');
+    closeModal();
+    renderVideos();
+  } catch(e) { toast('保存失败: ' + e.message, 'warn'); }
+}
+
+function playVideo(embedUrl) {
+  document.getElementById('videoIframe').src = embedUrl;
+  document.getElementById('videoModal').classList.add('open');
+}
+
+function closeVideo() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoIframe').src = '';
+}
+
+// ==================== VOICE RECORDS ====================
+async function renderVoiceRecords() {
+  const container = document.getElementById('voiceList');
+  try {
+    const data = await api('GET', '/rest/v1/voice_records?select=*&order=created_at.desc') || [];
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">🎙️</div><p>还没有语音记录</p></div>';
+      return;
+    }
+    container.innerHTML = data.map(v => `
+      <div class="card" style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:2rem">🎵</span>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.85rem">${esc(v.title)}</div>
+          <div style="font-size:.7rem;color:var(--text-light)">${v.recorded_at || ''} · ${v.duration_sec || 0}秒</div>
+          ${v.description ? `<div style="font-size:.73rem;color:var(--text-light);margin-top:3px">${esc(v.description)}</div>` : ''}
+        </div>
+        <audio controls src="${v.url}" style="max-width:200px" preload="none"></audio>
+      </div>
+    `).join('');
+  } catch(e) { container.innerHTML = '<div class="empty"><p>加载失败</p></div>'; }
+}
+
+// ==================== FAMILY TREE ====================
+async function renderFamilyTree() {
+  const container = document.getElementById('treeContainer');
+  try {
+    const members = await api('GET', '/rest/v1/family_members?select=*&order=sort_order') || [];
+    if (members.length === 0) {
+      container.innerHTML = '<div class="empty"><div class="big">🌳</div><p>还没有家庭成员，点击按钮添加</p></div>';
+      return;
+    }
+
+    // Group by generation
+    const gens = {};
+    members.forEach(m => {
+      if (!gens[m.generation]) gens[m.generation] = [];
+      gens[m.generation].push(m);
+    });
+
+    let html = '';
+    const sortedGens = Object.keys(gens).sort((a,b) => parseInt(b) - parseInt(a)); // Older first
+
+    sortedGens.forEach((gen, gi) => {
+      html += `<div class="tree-level">`;
+      gens[gen].forEach(m => {
+        html += `
+          <div class="tree-member" onclick="viewMember('${m.id}')">
+            <div class="tm-avatar">${m.avatar_url || '👤'}</div>
+            <div class="tm-name">${esc(m.name)}</div>
+            <div class="tm-relation">${esc(m.relation)}</div>
+          </div>`;
+      });
+      html += `</div>`;
+      if (gi < sortedGens.length - 1) {
+        html += `<div class="tree-connector">│</div>`;
+      }
+    });
+
+    container.innerHTML = html;
+  } catch(e) {
+    container.innerHTML = `<div class="empty"><p>加载失败: ${esc(e.message)}</p></div>`;
+  }
+}
+
+function showMemberForm() {
+  if (currentRole !== 'admin') { toast('只有管理员可以编辑家族树', 'warn'); return; }
+  document.getElementById('modalTitle').textContent = '👤 添加家庭成员';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="input-row">
+      <label><span>姓名</span><input class="input" id="memName"></label>
+      <label><span>关系</span><input class="input" id="memRelation" placeholder="爸爸/妈妈/爷爷/奶奶..."></label>
+    </div>
+    <div class="input-row">
+      <label><span>辈分</span><select class="input" id="memGen">
+        <option value="2">祖辈 (爷爷奶奶)</option>
+        <option value="1">父母辈</option>
+        <option value="0" selected>自己</option>
+        <option value="-1">孩子辈</option>
+      </select></label>
+      <label><span>出生日期</span><input type="date" class="input" id="memBirth"></label>
+    </div>
+    <label style="display:block;margin-bottom:8px"><span style="font-size:.75rem;color:var(--text-light)">头像Emoji</span>
+    <input class="input" id="memAvatar" placeholder="👤"></label>
+    <button class="btn btn-primary" onclick="saveMember()">💾 添加</button>
+  `;
+  openModal();
+}
+
+async function saveMember() {
+  const name = document.getElementById('memName').value.trim();
+  const relation = document.getElementById('memRelation').value.trim();
+  const gen = parseInt(document.getElementById('memGen').value);
+  const birth = document.getElementById('memBirth').value;
+  const avatar = document.getElementById('memAvatar').value.trim() || '👤';
+
+  if (!name || !relation) { toast('姓名和关系必填', 'warn'); return; }
+
+  try {
+    await api('POST', '/rest/v1/family_members', {
+      name, relation,
+      generation: gen,
+      birth_date: birth || null,
+      avatar_url: avatar
+    });
+    toast('已添加 ✅', 'success');
+    closeModal();
+    renderFamilyTree();
+  } catch(e) { toast('保存失败: ' + e.message, 'warn'); }
+}
+
+// ==================== ADMIN PANEL ====================
+async function renderAdminPanel() {
+  if (currentRole !== 'admin') return;
+
+  // Load child info
+  try {
+    const cfgs = await api('GET', '/rest/v1/site_config?select=key,value');
+    for (const c of cfgs) {
+      if (c.key === 'child_name') document.getElementById('cfgChildName').value = c.value;
+      if (c.key === 'child_birth_date') document.getElementById('cfgChildBirth').value = c.value;
+    }
+  } catch(e){}
+
+  // Load access log
+  try {
+    const logs = await api('GET', '/rest/v1/access_log?select=*&order=created_at.desc&limit=20') || [];
+    document.getElementById('accessLogList').innerHTML = logs.map(l =>
+      `<div style="padding:4px 0;border-bottom:1px solid var(--border)">
+        ${new Date(l.created_at).toLocaleString('zh-CN')} | ${l.role} | ${l.action}
+      </div>`
+    ).join('') || '<div>暂无记录</div>';
+  } catch(e){}
+}
+
+async function updatePasswords() {
+  if (currentRole !== 'admin') return;
+  const adminPwd = document.getElementById('cfgAdminPwd').value.trim();
+  const familyPwd = document.getElementById('cfgFamilyPwd').value.trim();
+  const relPwd = document.getElementById('cfgRelPwd').value.trim();
+
+  const updates = [];
+  if (adminPwd) updates.push({ key: 'admin_password_hash', value: await sha256(adminPwd) });
+  if (familyPwd) updates.push({ key: 'family_password_hash', value: await sha256(familyPwd) });
+  if (relPwd) updates.push({ key: 'relative_password_hash', value: await sha256(relPwd) });
+
+  if (updates.length === 0) { toast('至少填一个密码', 'warn'); return; }
+
+  try {
+    for (const u of updates) {
+      // Upsert
+      const existing = await api('GET', '/rest/v1/site_config?key=eq.' + u.key);
+      if (existing && existing.length > 0) {
+        await api('PATCH', '/rest/v1/site_config?key=eq.' + u.key, { value: u.value });
+      } else {
+        await api('POST', '/rest/v1/site_config', { key: u.key, value: u.value });
+      }
+    }
+    toast('密码已更新 ✅', 'success');
+    document.getElementById('cfgAdminPwd').value = '';
+    document.getElementById('cfgFamilyPwd').value = '';
+    document.getElementById('cfgRelPwd').value = '';
+  } catch(e) { toast('更新失败: ' + e.message, 'warn'); }
+}
+
+async function updateChildInfo() {
+  if (currentRole !== 'admin') return;
+  const name = document.getElementById('cfgChildName').value.trim();
+  const birth = document.getElementById('cfgChildBirth').value;
+
+  if (!name || !birth) { toast('名字和出生日期必填', 'warn'); return; }
+
+  try {
+    for (const item of [{ key: 'child_name', value: name }, { key: 'child_birth_date', value: birth }]) {
+      const existing = await api('GET', '/rest/v1/site_config?key=eq.' + item.key);
+      if (existing && existing.length > 0) {
+        await api('PATCH', '/rest/v1/site_config?key=eq.' + item.key, { value: item.value });
+      } else {
+        await api('POST', '/rest/v1/site_config', { key: item.key, value: item.value });
+      }
+    }
+    childName = name;
+    childBirthDate = birth;
+    toast('已更新 ✅', 'success');
+  } catch(e) { toast('更新失败: ' + e.message, 'warn'); }
+}
+
+// ==================== BACKUP ====================
+async function exportBackup() {
+  if (currentRole !== 'admin') { toast('只有管理员可以导出', 'warn'); return; }
+  toast('正在导出备份...', 'success');
+
+  try {
+    const tables = ['milestones','letters','time_capsules','family_events','photos','videos','voice_records','family_members','site_config','access_log'];
+    const data = {};
+    for (const table of tables) {
+      try {
+        data[table] = await api('GET', '/rest/v1/' + table + '?select=*&limit=10000') || [];
+      } catch(e) { data[table] = []; }
+    }
+
+    // Generate markdown files
+    let mdOutput = '# 曹家小院 — 数据备份\n';
+    mdOutput += '导出时间: ' + new Date().toLocaleString('zh-CN') + '\n\n';
+
+    // Milestones as markdown
+    mdOutput += '## 成长记录\n\n';
+    (data.milestones || []).forEach(m => {
+      mdOutput += `### ${m.title}\n`;
+      mdOutput += `- 日期: ${m.date}\n`;
+      mdOutput += `- 类型: ${m.type}\n`;
+      if (m.age_text) mdOutput += `- 年龄: ${m.age_text}\n`;
+      if (m.height_cm) mdOutput += `- 身高: ${m.height_cm}cm\n`;
+      if (m.weight_kg) mdOutput += `- 体重: ${m.weight_kg}kg\n`;
+      if (m.description) mdOutput += `\n${m.description}\n`;
+      if (m.photo_urls && m.photo_urls.length > 0) {
+        mdOutput += `\n照片:\n`;
+        m.photo_urls.forEach(u => mdOutput += `- ![](${u})\n`);
+      }
+      mdOutput += '\n---\n\n';
+    });
+
+    // Letters
+    mdOutput += '## 信件\n\n';
+    (data.letters || []).forEach(l => {
+      mdOutput += `### ${l.title}\n`;
+      mdOutput += `- 解锁年龄: ${l.unlock_at_age}岁\n`;
+      mdOutput += `\n${l.content}\n\n---\n\n`;
+    });
+
+    const jsonStr = JSON.stringify(data, null, 2);
+
+    // Create a simple JSON download (ZIP would need JSZip CDN, using JSON + MD for simplicity)
+    const blob = new Blob([mdOutput + '\n\n## 完整JSON数据\n\n```json\n' + jsonStr + '\n```'], {type: 'text/markdown;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'family-backup-' + new Date().toISOString().split('T')[0] + '.md';
+    a.click();
+    URL.revokeObjectURL(a.href);
+
+    // Also download JSON separately
+    const jsonBlob = new Blob([jsonStr], {type: 'application/json;charset=utf-8'});
+    const a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(jsonBlob);
+    a2.download = 'family-backup-' + new Date().toISOString().split('T')[0] + '.json';
+    a2.click();
+    URL.revokeObjectURL(a2.href);
+
+    toast('备份已下载 ✅', 'success');
+  } catch(e) { toast('导出失败: ' + e.message, 'warn'); }
+}
+
+async function importBackup(file) {
+  if (currentRole !== 'admin') return;
+  if (!confirm('导入将覆盖现有数据，确认继续？')) return;
+
+  try {
+    const text = await file.text();
+    // Extract JSON from markdown or raw JSON
+    let jsonStr = text;
+    const jsonMatch = text.match(/```json\n([\s\S]*?)\n```/);
+    if (jsonMatch) jsonStr = jsonMatch[1];
+    else if (text.trim().startsWith('{')) jsonStr = text;
+
+    const data = JSON.parse(jsonStr);
+
+    let count = 0;
+    for (const [table, rows] of Object.entries(data)) {
+      if (!Array.isArray(rows) || rows.length === 0) continue;
+      // Clear existing
+      try { await api('DELETE', '/rest/v1/' + table + '?gt=0'); } catch(e){}
+      // Insert in batches
+      for (const row of rows) {
+        const clean = { ...row };
+        delete clean.id; // Let DB generate new IDs
+        try {
+          await api('POST', '/rest/v1/' + table, clean);
+          count++;
+        } catch(e) { console.error('Import row failed:', e); }
+      }
+    }
+    toast('已导入 ' + count + ' 条记录 ✅', 'success');
+    document.getElementById('importFile').value = '';
+    loadStats();
+    loadRecentNotes();
+  } catch(e) { toast('导入失败: ' + e.message, 'warn'); }
+}
+
+// ==================== AUTO BACKUP ====================
+async function autoBackup() {
+  const lastBackup = localStorage.getItem('family_last_backup');
+  const now = Date.now();
+  if (lastBackup && now - parseInt(lastBackup) < 7 * 24 * 60 * 60 * 1000) return;
+
+  try {
+    const data = {};
+    const tables = ['milestones','letters','time_capsules','family_events','photos','videos','voice_records','family_members'];
+    for (const table of tables) {
+      try { data[table] = await api('GET', '/rest/v1/' + table + '?select=*&limit=500') || []; } catch(e){}
+    }
+    localStorage.setItem('family_auto_backup', JSON.stringify(data));
+    localStorage.setItem('family_last_backup', String(now));
+    console.log('✅ Auto backup complete');
+  } catch(e) { console.error('Auto backup failed:', e); }
+}
+
+// ==================== MODAL ====================
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+// ==================== TOAST ====================
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (type || '') + ' show';
+  clearTimeout(el._timeout);
+  el._timeout = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ==================== UTILITIES ====================
+function esc(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function typeIcon(type) {
+  const icons = {
+    birth: '🎂', milestone: '⭐', health: '💉', school: '🎓',
+    award: '🏆', funny: '💬', diary: '📝', custom: '📌',
+    first_crawl: '🐣', first_walk: '🚶', first_talk: '🗣️',
+    vaccination: '💉', artwork: '🎨', travel: '✈️', anniversary: '💍'
+  };
+  return icons[type] || '📌';
+}
+
+function calcAge(birthDateStr, targetDateStr) {
+  const birth = new Date(birthDateStr);
+  const target = new Date(targetDateStr);
+  const diff = target - birth;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const years = Math.floor(days / 365);
+  const months = Math.floor((days % 365) / 30);
+  const remainingDays = days % 30;
+  let text = '';
+  if (years > 0) text += years + '岁';
+  if (months > 0 || years > 0) text += months + '个月';
+  if (years === 0 && months === 0) text = remainingDays + '天';
+  return { days, text };
+}
+
+function calcAgeMonths(birthDateStr, targetDateStr) {
+  const birth = new Date(birthDateStr);
+  const target = new Date(targetDateStr);
+  const months = (target.getFullYear() - birth.getFullYear()) * 12 + (target.getMonth() - birth.getMonth());
+  return months + (target.getDate() - birth.getDate()) / 30;
+}
+
+// ==================== EVENT BINDINGS ====================
+document.getElementById('pwBtn').addEventListener('click', login);
+document.getElementById('pwInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') login();
+});
+
+// Tab navigation
+document.querySelectorAll('.tab-nav button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    switchView(this.dataset.view, this);
+  });
+});
+
+// Modal close
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideo();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey && e.key === 'n') {
+    e.preventDefault();
+    openQuickNote();
+  }
+  if (e.key === 'Escape') {
+    closeLightbox();
+    closeVideo();
+    closeModal();
+  }
+});
+
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+
+// Init
+(async function() {
+  document.getElementById('pwInput').focus();
+  const restored = await tryRestoreSession();
+  if (!restored) {
+    // Pre-check connection
+    try { await checkConnection(); } catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
